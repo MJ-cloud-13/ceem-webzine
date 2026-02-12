@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-01",
+  "badges": [
+    {
+      "id": "editor",
+      "name": "Editor's Pick",
+      "color": "#FF6B6B",
+      "category": "priority"
+    },
+    {
+      "id": "article",
+      "name": "Review Article",
+      "color": "#4ECDC4",
+      "category": "type"
+    },
+    {
+      "id": "imaging",
+      "name": "Imaging",
+      "color": "#6C63FF",
+      "category": "specialty"
+    },
+    {
+      "id": "ems",
+      "name": "Emergency Medical Services",
+      "color": "#FF9500",
+      "category": "specialty"
+    },
+    {
+      "id": "digital",
+      "name": "Digital Health & Informatics",
+      "color": "#6C63FF",
+      "category": "specialty"
+    },
+    {
+      "id": "resuscitation",
+      "name": "Resuscitation",
+      "color": "#FF6B9D",
+      "category": "specialty"
+    }
+    {
+      "id": "custom1770861172552",
+      "name": "Airway ",
+      "color": "#64c934"
+    }
+  ],
+  "sections": {
+    "editorsNote": "Editor's Note",
+    "majorPapers": "Major Papers of the Month",
+    "subscribe": "Subscribe to CEEM Webzine"
+  },
+  "theme": {
+    "primaryBlue": "#1A2A6C",
+    "secondaryBlue": "#2C5F8D",
+    "accentBlue": "#4A90E2"
+  },
+  "contact": {
+    "orgName": "The Korean Society of Emergency Medicine",
+    "address": "101-3104, Brownstone Seoul, 464 Cheongpa-ro, Jung-gu, Seoul 04510, Korea",
+    "phone": "+82-31-709-0918",
+    "email": "office@ceemjournal.org"
+  }
+}

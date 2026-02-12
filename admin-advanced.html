@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEEM Webzine - 고급 관리자</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        h1 {
+            color: #1A2A6C;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .header-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            color: #1A2A6C;
+            background: #f5f5f5;
+        }
+
+        .tab.active {
+            color: #1A2A6C;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #1A2A6C;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        input[type="color"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .color-picker-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .color-preview {
+            width: 60px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        input[type="color"] {
+            width: 80px;
+            height: 40px;
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .badge-manager {
+            display: grid;
+            gap: 15px;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .badge-preview {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .badge-controls {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            align-items: center;
+        }
+
+        .badge-controls input {
+            flex: 1;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #3bb5ac;
+        }
+
+        .btn-success {
+            background: #51cf66;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #40c057;
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff5252;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: flex-end;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            color: #1976d2;
+            border-left: 4px solid #1976d2;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            color: #388e3c;
+            border-left: 4px solid #388e3c;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            color: #f57c00;
+            border-left: 4px solid #f57c00;
+        }
+
+        .preview-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            margin-top: 20px;
+        }
+
+        .preview-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1A2A6C;
+            margin-bottom: 15px;
+        }
+
+        .paper-count-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .count-option {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .count-option:hover {
+            border-color: #667eea;
+            background: #f5f5ff;
+        }
+
+        .count-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-container {
+                padding: 20px;
+            }
+
+            .tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>🎨 CEEM Webzine 고급 관리자</h1>
+                <p style="color: #666; margin-top: 5px;">배지, 섹션 제목, 테마 등 모든 설정을 관리하세요</p>
+            </div>
+            <span class="header-badge">Advanced Mode</span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('settings')">⚙️ 기본 설정</button>
+            <button class="tab" onclick="switchTab('badges')">🏷️ 배지 관리</button>
+            <button class="tab" onclick="switchTab('sections')">📝 섹션 제목</button>
+            <button class="tab" onclick="switchTab('theme')">🎨 테마 & 색상</button>
+            <button class="tab" onclick="switchTab('export')">💾 내보내기</button>
+        </div>
+
+        <!-- Tab 1: 기본 설정 -->
+        <div id="tab-settings" class="tab-content active">
+            <div class="alert alert-info">
+                ℹ️ 이 설정은 웹사이트의 기본 정보와 레이아웃을 제어합니다.
+            </div>
+
+            <div class="section">
+                <div class="section-title">📰 발행 정보</div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Vol. Number</label>
+                        <input type="text" id="volNumber" value="12" placeholder="예: 12">
+                    </div>
+                    <div class="form-group">
+                        <label>Issue Number</label>
+                        <input type="text" id="issueNumber" value="4" placeholder="예: 4">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>발행 날짜</label>
+                    <input type="text" id="issueDate" value="December 2025" placeholder="예: December 2025">
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">📄 논문 개수 설정</div>
+                <p class="help-text">한 번에 표시할 논문 개수를 선택하세요 (2-5편)</p>
+                <div class="paper-count-selector">
+                    <div class="count-option" onclick="selectPaperCount(2)">2편</div>
+                    <div class="count-option selected" onclick="selectPaperCount(3)">3편</div>
+                    <div class="count-option" onclick="selectPaperCount(4)">4편</div>
+                    <div class="count-option" onclick="selectPaperCount(5)">5편</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🔗 Contact 정보</div>
+                <div class="form-group">
+                    <label>기관명</label>
+                    <input type="text" id="orgName" value="The Korean Society of Emergency Medicine">
+                </div>
+                <div class="form-group">
+                    <label>주소</label>
+                    <input type="text" id="orgAddress" value="101-3104, Brownstone Seoul, 464 Cheongpa-ro, Jung-gu, Seoul 04510, Korea">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>전화번호</label>
+                        <input type="text" id="orgPhone" value="+82-31-709-0918">
+                    </div>
+                    <div class="form-group">
+                        <label>이메일</label>
+                        <input type="text" id="orgEmail" value="office@ceemjournal.org">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: 배지 관리 -->
+        <div id="tab-badges" class="tab-content">
+            <div class="alert alert-warning">
+                ⚠️ 배지를 추가하거나 수정하면 기존 논문의 배지 설정에 영향을 줄 수 있습니다.
+            </div>
+
+            <div class="section">
+                <div class="section-title">🏷️ 현재 배지 목록</div>
+                <div class="badge-manager" id="badgeList">
+                    <!-- Badges will be loaded here -->
+                </div>
+                <button class="btn btn-primary" style="margin-top: 15px;" onclick="addNewBadge()">
+                    ➕ 새 배지 추가
+                </button>
+            </div>
+
+            <div class="section">
+                <div class="section-title">📋 배지 미리보기</div>
+                <div class="preview-card" id="badgePreview">
+                    <!-- Preview will be shown here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: 섹션 제목 -->
+        <div id="tab-sections" class="tab-content">
+            <div class="alert alert-info">
+                ℹ️ 웹사이트에 표시되는 섹션 제목을 자유롭게 변경할 수 있습니다.
+            </div>
+
+            <div class="section">
+                <div class="section-title">📝 메인 섹션 제목</div>
+                <div class="form-group">
+                    <label>Editor's Note 섹션 제목</label>
+                    <input type="text" id="editorNoteTitleKR" value="Editor's Note" placeholder="예: 편집장의 말">
+                    <p class="help-text">웹사이트에 표시될 제목입니다</p>
+                </div>
+                <div class="form-group">
+                    <label>Major Papers 섹션 제목</label>
+                    <input type="text" id="majorPapersTitleKR" value="Major Papers of the Month" placeholder="예: 이달의 주요 논문">
+                    <p class="help-text">논문 목록 섹션의 제목입니다</p>
+                </div>
+                <div class="form-group">
+                    <label>Subscribe 섹션 제목</label>
+                    <input type="text" id="subscribeTitleKR" value="Subscribe to CEEM Webzine" placeholder="예: 구독하기">
+                    <p class="help-text">구독 섹션의 제목입니다</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🔤 논문 카드 라벨</div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Abstract 라벨</label>
+                        <input type="text" id="abstractLabel" value="Abstract" placeholder="예: 초록">
+                    </div>
+                    <div class="form-group">
+                        <label>PEARL 라벨</label>
+                        <input type="text" id="pearlLabel" value="PEARL" placeholder="예: 핵심 내용">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>"Full Text" 버튼 텍스트</label>
+                        <input type="text" id="fullTextBtn" value="Full Text" placeholder="예: 전문 보기">
+                    </div>
+                    <div class="form-group">
+                        <label>"View PDF" 버튼 텍스트</label>
+                        <input type="text" id="viewPdfBtn" value="View PDF" placeholder="예: PDF 보기">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: 테마 & 색상 -->
+        <div id="tab-theme" class="tab-content">
+            <div class="alert alert-success">
+                ✅ 색상을 변경하면 전체 웹사이트 테마가 변경됩니다.
+            </div>
+
+            <div class="section">
+                <div class="section-title">🎨 메인 컬러</div>
+                <div class="form-group">
+                    <label>Primary Blue (헤더 배경)</label>
+                    <div class="color-picker-group">
+                        <input type="color" id="primaryBlue" value="#1A2A6C" onchange="updateColorPreview(this, 'primaryPreview')">
+                        <div class="color-preview" id="primaryPreview" style="background: #1A2A6C;"></div>
+                        <input type="text" value="#1A2A6C" style="width: 120px;" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Secondary Blue (헤더 그라데이션)</label>
+                    <div class="color-picker-group">
+                        <input type="color" id="secondaryBlue" value="#2C5F8D" onchange="updateColorPreview(this, 'secondaryPreview')">
+                        <div class="color-preview" id="secondaryPreview" style="background: #2C5F8D;"></div>
+                        <input type="text" value="#2C5F8D" style="width: 120px;" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Accent Blue (강조 색상)</label>
+                    <div class="color-picker-group">
+                        <input type="color" id="accentBlue" value="#4A90E2" onchange="updateColorPreview(this, 'accentPreview')">
+                        <div class="color-preview" id="accentPreview" style="background: #4A90E2;"></div>
+                        <input type="text" value="#4A90E2" style="width: 120px;" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🖼️ 로고 설정</div>
+                <div class="form-group">
+                    <label>로고 이미지 URL</label>
+                    <input type="url" id="logoUrl" value="images/ceem-logo-perfect.png" placeholder="예: images/logo.png">
+                    <p class="help-text">로컬 파일 경로 또는 URL을 입력하세요</p>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>헤더 로고 높이 (px)</label>
+                        <input type="number" id="logoHeightHeader" value="130" min="50" max="200">
+                    </div>
+                    <div class="form-group">
+                        <label>푸터 로고 높이 (px)</label>
+                        <input type="number" id="logoHeightFooter" value="110" min="40" max="150">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 5: 내보내기 -->
+        <div id="tab-export" class="tab-content">
+            <div class="alert alert-info">
+                ℹ️ 설정을 저장하고 적용하는 방법을 선택하세요.
+            </div>
+
+            <div class="section">
+                <div class="section-title">💾 설정 저장</div>
+                <p style="margin-bottom: 15px;">현재 설정을 JSON 파일로 저장하여 나중에 불러올 수 있습니다.</p>
+                <div class="button-group" style="justify-content: flex-start;">
+                    <button class="btn btn-primary" onclick="downloadConfig()">
+                        💾 설정 다운로드 (config.json)
+                    </button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('configUpload').click()">
+                        📂 설정 불러오기
+                    </button>
+                    <input type="file" id="configUpload" accept=".json" style="display: none;" onchange="loadConfig(this)">
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🔧 코드 생성</div>
+                <p style="margin-bottom: 15px;">변경사항을 적용하려면 아래 코드를 복사하여 해당 파일에 붙여넣으세요.</p>
+                
+                <div class="form-group">
+                    <label>1. CSS 변수 (css/style.css의 :root 섹션)</label>
+                    <div class="code-block" id="cssCode">
+/* CSS 코드가 여기 표시됩니다 */
+                    </div>
+                    <button class="btn btn-small btn-secondary" onclick="copyCode('cssCode')" style="margin-top: 10px;">
+                        📋 복사
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label>2. HTML 수정사항</label>
+                    <div class="code-block" id="htmlCode">
+<!-- HTML 코드가 여기 표시됩니다 -->
+                    </div>
+                    <button class="btn btn-small btn-secondary" onclick="copyCode('htmlCode')" style="margin-top: 10px;">
+                        📋 복사
+                    </button>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">📤 자동 배포</div>
+                <p style="margin-bottom: 15px;">설정을 적용한 후 배포 방법:</p>
+                <div class="alert alert-warning">
+                    <div>
+                        <strong>Netlify 사용자:</strong><br>
+                        1. "설정 다운로드" 클릭 → config.json 저장<br>
+                        2. 프로젝트 폴더에 config.json 추가<br>
+                        3. Netlify Drop에 전체 폴더 드래그<br>
+                        4. 자동 배포 완료!
+                    </div>
+                </div>
+                <div class="alert alert-success">
+                    <div>
+                        <strong>GitHub Pages 사용자:</strong><br>
+                        1. 생성된 코드 복사<br>
+                        2. GitHub에서 해당 파일 편집<br>
+                        3. Commit → 자동 배포!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <button class="btn btn-success" onclick="applyChanges()">
+                ✅ 변경사항 적용
+            </button>
+            <button class="btn btn-primary" onclick="previewChanges()">
+                👁️ 미리보기
+            </button>
+            <button class="btn btn-secondary" onclick="resetToDefaults()">
+                🔄 기본값으로 복원
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Global configuration object
+        let config = {
+            publication: {
+                vol: '12',
+                issue: '4',
+                date: 'December 2025'
+            },
+            paperCount: 3,
+            badges: [
+                { id: 'editor', name: "Editor's Pick", color: '#FF6B6B' },
+                { id: 'article', name: 'Review Article', color: '#4ECDC4' },
+                { id: 'imaging', name: 'Imaging', color: '#6C63FF' },
+                { id: 'ems', name: 'Emergency Medical Services', color: '#FF9500' },
+                { id: 'digital', name: 'Digital Health & Informatics', color: '#6C63FF' },
+                { id: 'resuscitation', name: 'Resuscitation', color: '#FF6B9D' }
+            ],
+            sections: {
+                editorsNote: "Editor's Note",
+                majorPapers: 'Major Papers of the Month',
+                subscribe: 'Subscribe to CEEM Webzine'
+            },
+            labels: {
+                abstract: 'Abstract',
+                pearl: 'PEARL',
+                fullText: 'Full Text',
+                viewPdf: 'View PDF'
+            },
+            theme: {
+                primaryBlue: '#1A2A6C',
+                secondaryBlue: '#2C5F8D',
+                accentBlue: '#4A90E2'
+            },
+            logo: {
+                url: 'images/ceem-logo-perfect.png',
+                headerHeight: 130,
+                footerHeight: 110
+            },
+            contact: {
+                orgName: 'The Korean Society of Emergency Medicine',
+                address: '101-3104, Brownstone Seoul, 464 Cheongpa-ro, Jung-gu, Seoul 04510, Korea',
+                phone: '+82-31-709-0918',
+                email: 'office@ceemjournal.org'
+            }
+        };
+
+        // Initialize
+        window.onload = function() {
+            loadBadges();
+            updateBadgePreview();
+            generateCode();
+        };
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Paper count selection
+        function selectPaperCount(count) {
+            config.paperCount = count;
+            document.querySelectorAll('.count-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            generateCode();
+        }
+
+        // Badge management
+        function loadBadges() {
+            const badgeList = document.getElementById('badgeList');
+            badgeList.innerHTML = '';
+
+            config.badges.forEach((badge, index) => {
+                const badgeItem = document.createElement('div');
+                badgeItem.className = 'badge-item';
+                badgeItem.innerHTML = `
+                    <div class="badge-preview" style="background-color: ${badge.color};">
+                        ${badge.name}
+                    </div>
+                    <div class="badge-controls">
+                        <input type="text" value="${badge.name}" 
+                               onchange="updateBadgeName(${index}, this.value)" 
+                               placeholder="배지 이름">
+                        <input type="color" value="${badge.color}" 
+                               onchange="updateBadgeColor(${index}, this.value)">
+                        <button class="btn btn-danger btn-small" onclick="deleteBadge(${index})">
+                            🗑️ 삭제
+                        </button>
+                    </div>
+                `;
+                badgeList.appendChild(badgeItem);
+            });
+        }
+
+        function addNewBadge() {
+            const newBadge = {
+                id: 'custom' + Date.now(),
+                name: '새 배지',
+                color: '#' + Math.floor(Math.random()*16777215).toString(16)
+            };
+            config.badges.push(newBadge);
+            loadBadges();
+            updateBadgePreview();
+            generateCode();
+        }
+
+        function updateBadgeName(index, name) {
+            config.badges[index].name = name;
+            loadBadges();
+            updateBadgePreview();
+            generateCode();
+        }
+
+        function updateBadgeColor(index, color) {
+            config.badges[index].color = color;
+            loadBadges();
+            updateBadgePreview();
+            generateCode();
+        }
+
+        function deleteBadge(index) {
+            if (confirm('이 배지를 삭제하시겠습니까?')) {
+                config.badges.splice(index, 1);
+                loadBadges();
+                updateBadgePreview();
+                generateCode();
+            }
+        }
+
+        function updateBadgePreview() {
+            const preview = document.getElementById('badgePreview');
+            preview.innerHTML = '<div style="display: flex; gap: 10px; flex-wrap: wrap;">';
+            config.badges.forEach(badge => {
+                preview.innerHTML += `
+                    <span class="badge-preview" style="background-color: ${badge.color};">
+                        ${badge.name}
+                    </span>
+                `;
+            });
+            preview.innerHTML += '</div>';
+        }
+
+        // Color preview update
+        function updateColorPreview(input, previewId) {
+            document.getElementById(previewId).style.background = input.value;
+            input.nextElementSibling.nextElementSibling.value = input.value;
+            generateCode();
+        }
+
+        // Generate code
+        function generateCode() {
+            // Collect all values
+            config.publication.vol = document.getElementById('volNumber')?.value || '12';
+            config.publication.issue = document.getElementById('issueNumber')?.value || '4';
+            config.publication.date = document.getElementById('issueDate')?.value || 'December 2025';
+            
+            config.sections.editorsNote = document.getElementById('editorNoteTitleKR')?.value || "Editor's Note";
+            config.sections.majorPapers = document.getElementById('majorPapersTitleKR')?.value || 'Major Papers of the Month';
+            config.sections.subscribe = document.getElementById('subscribeTitleKR')?.value || 'Subscribe';
+            
+            config.labels.abstract = document.getElementById('abstractLabel')?.value || 'Abstract';
+            config.labels.pearl = document.getElementById('pearlLabel')?.value || 'PEARL';
+            config.labels.fullText = document.getElementById('fullTextBtn')?.value || 'Full Text';
+            config.labels.viewPdf = document.getElementById('viewPdfBtn')?.value || 'View PDF';
+            
+            config.theme.primaryBlue = document.getElementById('primaryBlue')?.value || '#1A2A6C';
+            config.theme.secondaryBlue = document.getElementById('secondaryBlue')?.value || '#2C5F8D';
+            config.theme.accentBlue = document.getElementById('accentBlue')?.value || '#4A90E2';
+            
+            config.logo.url = document.getElementById('logoUrl')?.value || 'images/ceem-logo-perfect.png';
+            config.logo.headerHeight = document.getElementById('logoHeightHeader')?.value || 130;
+            config.logo.footerHeight = document.getElementById('logoHeightFooter')?.value || 110;
+
+            config.contact.orgName = document.getElementById('orgName')?.value || '';
+            config.contact.address = document.getElementById('orgAddress')?.value || '';
+            config.contact.phone = document.getElementById('orgPhone')?.value || '';
+            config.contact.email = document.getElementById('orgEmail')?.value || '';
+
+            // Generate CSS code
+            let cssCode = `:root {
+    /* Primary Colors */
+    --primary-blue: ${config.theme.primaryBlue};
+    --secondary-blue: ${config.theme.secondaryBlue};
+    --accent-blue: ${config.theme.accentBlue};
+}
+
+/* 배지 색상 */
+`;
+            config.badges.forEach(badge => {
+                cssCode += `.badge-${badge.id} { background-color: ${badge.color}; }\n`;
+            });
+
+            cssCode += `
+/* 로고 크기 */
+.ceem-logo { height: ${config.logo.headerHeight}px; }
+.footer-logo-img { height: ${config.logo.footerHeight}px; }
+`;
+
+            document.getElementById('cssCode').textContent = cssCode;
+
+            // Generate HTML code
+            let htmlCode = `<!-- 발행 정보 -->
+<span class="issue-number">Vol. ${config.publication.vol} | Issue ${config.publication.issue}</span>
+<span class="issue-date">${config.publication.date}</span>
+
+<!-- 섹션 제목 -->
+<h2 class="section-title">${config.sections.editorsNote}</h2>
+<h2 class="section-title">${config.sections.majorPapers}</h2>
+
+<!-- 로고 -->
+<img src="${config.logo.url}" alt="CEEM Logo" class="ceem-logo">
+
+<!-- Contact 정보 -->
+<p><strong>${config.contact.orgName}</strong></p>
+<p>${config.contact.address}</p>
+<p>TEL: ${config.contact.phone} | E-mail: ${config.contact.email}</p>
+`;
+
+            document.getElementById('htmlCode').textContent = htmlCode;
+        }
+
+        // Copy code to clipboard
+        function copyCode(elementId) {
+            const code = document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('✅ 코드가 클립보드에 복사되었습니다!');
+            });
+        }
+
+        // Download configuration
+        function downloadConfig() {
+            const dataStr = JSON.stringify(config, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'config.json';
+            link.click();
+            URL.revokeObjectURL(url);
+            
+            alert('✅ config.json 파일이 다운로드되었습니다!\n\n📋 다음 단계:\n1. 다운로드된 config.json을 프로젝트 루트에 업로드하세요\n2. admin.html이 자동으로 새 배지를 감지합니다\n3. 변경 없이 바로 사용 가능합니다!');
+        }
+
+        // Load configuration
+        function loadConfig(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        config = JSON.parse(e.target.result);
+                        alert('✅ 설정이 성공적으로 불러와졌습니다!');
+                        location.reload();
+                    } catch (error) {
+                        alert('❌ 설정 파일을 읽을 수 없습니다.');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        // Apply changes
+        function applyChanges() {
+            generateCode();
+            alert('✅ 변경사항이 적용되었습니다!\n\n다음 단계:\n1. "내보내기" 탭으로 이동\n2. 생성된 코드를 복사하여 해당 파일에 붙여넣기\n3. 배포하기');
+            switchTab('export');
+            document.querySelector('.tab[onclick*="export"]').click();
+        }
+
+        // Preview changes
+        function previewChanges() {
+            alert('🔜 미리보기 기능은 곧 추가될 예정입니다!\n\n현재는 "변경사항 적용" 후 실제 웹사이트에서 확인해주세요.');
+        }
+
+        // Reset to defaults
+        function resetToDefaults() {
+            if (confirm('모든 설정을 기본값으로 복원하시겠습니까?')) {
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

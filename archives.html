@@ -1,0 +1,396 @@
+# 📄 CEEM Newsletter PDF 배포 가이드
+
+## 🎯 PDF 배포 방법 (4가지)
+
+---
+
+## 방법 1: 웹 링크로 공유 (가장 쉬움!) ⭐
+
+### PDF 버전 페이지를 웹으로 공유
+
+**Publish 탭에서 배포 후:**
+
+```
+✅ PDF 전용 페이지 링크:
+https://your-site.netlify.app/newsletter-pdf.html
+
+✅ 팀원들에게 이 링크 공유
+→ 브라우저에서 열람 가능
+→ Ctrl/Cmd + P 로 PDF 저장 가능
+```
+
+**장점:**
+- 클릭 한 번으로 열람
+- 자동으로 최신 버전 반영
+- 인쇄/다운로드 자유롭게 가능
+
+---
+
+## 방법 2: 실제 PDF 파일 생성 및 배포
+
+### Step 1: PDF 파일 만들기
+
+#### A. 브라우저에서 PDF 저장
+
+1. `newsletter-pdf.html` 파일을 브라우저에서 열기
+2. `Ctrl + P` (Windows) 또는 `Cmd + P` (Mac)
+3. 인쇄 대화상자에서:
+   - **대상**: PDF로 저장
+   - **레이아웃**: 세로
+   - **용지 크기**: A4
+   - **배경 그래픽**: ✅ 체크
+   - **여백**: 없음 (또는 기본)
+4. **저장** 클릭
+5. 파일명: `CEEM-Newsletter-2025-12.pdf`
+
+#### B. Chrome DevTools로 프린트 최적화
+
+```javascript
+// 브라우저 콘솔(F12)에서 실행
+window.print();
+```
+
+---
+
+### Step 2: PDF 파일 배포
+
+#### 옵션 A: 클라우드 스토리지
+
+**Google Drive:**
+```
+1. Google Drive에 업로드
+2. 공유 설정 → "링크가 있는 모든 사용자"
+3. 링크 복사
+4. 팀원들에게 공유
+
+공유 링크 예시:
+https://drive.google.com/file/d/abc123.../view
+```
+
+**Dropbox:**
+```
+1. Dropbox에 업로드
+2. 공유 링크 만들기
+3. 링크 복사 및 공유
+
+공유 링크 예시:
+https://www.dropbox.com/s/abc123.../CEEM-Newsletter.pdf
+```
+
+---
+
+#### 옵션 B: 웹사이트에 직접 업로드
+
+**프로젝트에 PDF 파일 추가:**
+
+```
+프로젝트/
+├── index.html
+├── newsletter-pdf.html
+├── pdfs/                    ← 새 폴더
+│   ├── CEEM-2025-12.pdf    ← PDF 파일
+│   ├── CEEM-2025-11.pdf
+│   └── CEEM-2025-10.pdf
+└── ...
+```
+
+**다운로드 링크 추가:**
+
+```html
+<!-- index.html에 추가 -->
+<div class="pdf-download">
+    <a href="pdfs/CEEM-2025-12.pdf" download="CEEM-Newsletter-Dec-2025.pdf" class="btn btn-primary">
+        📥 PDF 다운로드
+    </a>
+</div>
+```
+
+**배포 후 공유:**
+```
+https://your-site.netlify.app/pdfs/CEEM-2025-12.pdf
+```
+
+---
+
+#### 옵션 C: 이메일 첨부
+
+**직접 발송:**
+```
+1. PDF 파일 생성 (3-5MB 이하)
+2. 이메일 클라이언트에서 첨부
+3. 회원 리스트에 발송
+```
+
+**Mailchimp 사용:**
+```
+1. Mailchimp 계정 생성
+2. PDF 파일 업로드
+3. 이메일 템플릿에 다운로드 버튼 추가
+4. 구독자 리스트에 발송
+```
+
+---
+
+## 방법 3: 자동 PDF 생성 (고급)
+
+### Puppeteer로 자동 생성
+
+```javascript
+// generate-pdf.js
+const puppeteer = require('puppeteer');
+
+async function generatePDF() {
+  const browser = await puppeteer.launch();
+  const page = await browser.newPage();
+  
+  await page.goto('file:///path/to/newsletter-pdf.html', {
+    waitUntil: 'networkidle0'
+  });
+  
+  await page.pdf({
+    path: 'CEEM-Newsletter-2025-12.pdf',
+    format: 'A4',
+    printBackground: true,
+    margin: {
+      top: '12mm',
+      right: '14mm',
+      bottom: '10mm',
+      left: '14mm'
+    }
+  });
+  
+  await browser.close();
+  console.log('✅ PDF 생성 완료!');
+}
+
+generatePDF();
+```
+
+**설치:**
+```bash
+npm install puppeteer
+node generate-pdf.js
+```
+
+---
+
+### GitHub Actions로 자동화
+
+```yaml
+# .github/workflows/generate-pdf.yml
+name: Generate PDF
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Generate PDF
+        uses: browser-actions/setup-chrome@latest
+        
+      - name: Create PDF
+        run: |
+          npm install puppeteer
+          node generate-pdf.js
+          
+      - name: Upload PDF
+        uses: actions/upload-artifact@v2
+        with:
+          name: newsletter-pdf
+          path: CEEM-Newsletter-*.pdf
+```
+
+---
+
+## 방법 4: PDF 아카이브 페이지 만들기
+
+### 과거 발행호 모음 페이지
+
+<function_calls>
+<invoke name="Write">
+<parameter name="content"><!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEEM Newsletter Archives</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #1A2A6C;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .archive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .archive-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .archive-card:hover {
+            border-color: #1A2A6C;
+            box-shadow: 0 4px 12px rgba(26, 42, 108, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .issue-number {
+            font-size: 14px;
+            color: #1A2A6C;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .issue-date {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .issue-papers {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .download-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-web {
+            background: #1A2A6C;
+            color: white;
+        }
+
+        .btn-web:hover {
+            background: #2C5F8D;
+        }
+
+        .btn-pdf {
+            background: #FF9500;
+            color: white;
+        }
+
+        .btn-pdf:hover {
+            background: #e68600;
+        }
+
+        @media (max-width: 768px) {
+            .archive-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 CEEM Newsletter Archives</h1>
+        <p class="subtitle">과거 발행호 모음</p>
+
+        <div class="archive-grid">
+            <!-- 2025년 12월 -->
+            <div class="archive-card">
+                <div class="issue-number">Vol. 12 | Issue 4</div>
+                <div class="issue-date">December 2025</div>
+                <div class="issue-papers">
+                    • SOFA-2 Score Updates<br>
+                    • Prehospital Ultrasound<br>
+                    • AI Ethics in Emergency Medicine
+                </div>
+                <div class="download-links">
+                    <a href="index.html" class="btn btn-web">🌐 웹</a>
+                    <a href="newsletter-pdf.html" class="btn btn-pdf" target="_blank">📄 PDF</a>
+                    <a href="pdfs/CEEM-2025-12.pdf" class="btn btn-pdf" download>💾 다운</a>
+                </div>
+            </div>
+
+            <!-- 2025년 11월 (예시) -->
+            <div class="archive-card">
+                <div class="issue-number">Vol. 12 | Issue 3</div>
+                <div class="issue-date">November 2025</div>
+                <div class="issue-papers">
+                    • Cardiac Arrest Management<br>
+                    • Sepsis Guidelines<br>
+                    • Emergency Telemedicine
+                </div>
+                <div class="download-links">
+                    <a href="#" class="btn btn-web">🌐 웹</a>
+                    <a href="#" class="btn btn-pdf" target="_blank">📄 PDF</a>
+                    <a href="pdfs/CEEM-2025-11.pdf" class="btn btn-pdf" download>💾 다운</a>
+                </div>
+            </div>
+
+            <!-- 2025년 10월 (예시) -->
+            <div class="archive-card">
+                <div class="issue-number">Vol. 12 | Issue 2</div>
+                <div class="issue-date">October 2025</div>
+                <div class="issue-papers">
+                    • Trauma Care Updates<br>
+                    • Pediatric Emergency<br>
+                    • Point-of-Care Testing
+                </div>
+                <div class="download-links">
+                    <a href="#" class="btn btn-web">🌐 웹</a>
+                    <a href="#" class="btn btn-pdf" target="_blank">📄 PDF</a>
+                    <a href="pdfs/CEEM-2025-10.pdf" class="btn btn-pdf" download>💾 다운</a>
+                </div>
+            </div>
+
+            <!-- 새 발행호 추가 시 여기에 카드 추가 -->
+        </div>
+    </div>
+</body>
+</html>

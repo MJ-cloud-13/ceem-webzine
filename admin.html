@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEEM Webzine - 관리자</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #1A2A6C;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #1A2A6C;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .paper-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .paper-number {
+            background: #1A2A6C;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .image-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .image-upload:hover {
+            border-color: #1A2A6C;
+            background: #f9f9f9;
+        }
+
+        .image-upload input[type="file"] {
+            display: none;
+        }
+
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            margin: 10px auto;
+            border-radius: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #1A2A6C;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2C5F8D;
+        }
+
+        .btn-secondary {
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #3db8af;
+        }
+
+        .btn-export {
+            background: #FF9500;
+            color: white;
+        }
+
+        .btn-export:hover {
+            background: #e68600;
+        }
+
+        .info-box {
+            background: #E8F1F8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4A90E2;
+        }
+
+        .info-box h3 {
+            color: #1A2A6C;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .badge-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge-option {
+            padding: 8px 15px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .badge-option:hover {
+            border-color: #1A2A6C;
+        }
+
+        .badge-option.selected {
+            background: #1A2A6C;
+            color: white;
+            border-color: #1A2A6C;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <h1>🎨 CEEM Webzine 관리자</h1>
+        <p class="subtitle">
+            월간 뉴스레터를 쉽게 편집하고 발행하세요
+            <button onclick="refreshBadges()" style="float: right; background: #4ECDC4; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">
+                🔄 배지 새로고침
+            </button>
+        </p>
+
+        <div class="info-box">
+            <h3>📌 사용 방법</h3>
+            <p>
+                1. 발행 정보와 Editor's Note를 입력하세요<br>
+                2. 각 논문의 정보를 입력하고 그래프/차트 이미지를 업로드하세요<br>
+                3. "웹 버전 미리보기" 또는 "PDF 버전 미리보기"를 클릭하여 확인하세요<br>
+                4. 만족스러우면 "HTML 다운로드"로 저장하세요<br>
+                <strong>💡 새 배지 추가 시: "🔄 배지 새로고침" 버튼을 클릭하세요!</strong>
+            </p>
+        </div>
+
+        <!-- Issue Information -->
+        <div class="section">
+            <div class="section-title">📅 발행 정보</div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Volume & Issue</label>
+                    <input type="text" id="volume" placeholder="Vol. 12 | Issue 4" value="Vol. 12 | Issue 4">
+                </div>
+                <div class="form-group">
+                    <label>발행 날짜</label>
+                    <input type="text" id="issueDate" placeholder="December 2025" value="December 2025">
+                </div>
+            </div>
+        </div>
+
+        <!-- Editor's Note -->
+        <div class="section">
+            <div class="section-title">✍️ Editor's Note</div>
+            <div class="form-group">
+                <label>내용</label>
+                <textarea id="editorsNote" placeholder="이번 호의 소개 내용을 작성하세요">CEEM 독자 여러분, 안녕하세요! Clinical and Experimental Emergency Medicine 12권 4호를 소개합니다. 이번 호에서는 응급의료 현장에서 중요한 SOFA-2 점수 업데이트와 응급 상황에서의 초음파 활용, 그리고 AI 윤리에 관한 최신 연구를 다룹니다.</textarea>
+            </div>
+        </div>
+
+        <!-- Paper 1 -->
+        <div class="paper-section">
+            <span class="paper-number">논문 1</span>
+            
+            <div class="form-group">
+                <label>배지 선택</label>
+                <div class="badge-selector">
+                    <!-- 배지는 config.json에서 자동으로 로드됩니다 -->
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>논문 제목</label>
+                <input type="text" id="paper1Title" value="Updated Sequential Organ Failure Assessment (SOFA)-2 score: major changes and emergency department perspectives">
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>저자</label>
+                    <input type="text" id="paper1Authors" value="Seung Mok Ryoo">
+                </div>
+                <div class="form-group">
+                    <label>저널 정보</label>
+                    <input type="text" id="paper1Journal" value="Clin Exp Emerg Med 2025;12(4):303-305">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Abstract 요약</label>
+                <textarea id="paper1Abstract">SOFA-2 점수 체계의 주요 업데이트 내용과 응급실 관점에서의 적용 방안을 다룹니다. 새로운 평가 기준은 신경계, 호흡기, 심혈관, 간, 신장, 응고 시스템의 장기 부전을 보다 정확하게 평가하며, 응급실에서의 패혈증 조기 진단과 중증도 평가에 중요한 도구로 활용됩니다.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>PEARL (핵심 포인트)</label>
+                <input type="text" id="paper1Pearl" value="SOFA-2 점수는 응급실에서 패혈증 환자의 중증도를 신속하고 정확하게 평가합니다.">
+            </div>
+
+            <div class="form-group">
+                <label>DOI 링크</label>
+                <input type="url" id="paper1DOI" value="https://doi.org/10.15441/ceem.25.285">
+            </div>
+
+            <div class="form-group">
+                <label>그래프/차트 이미지</label>
+                <div class="image-upload" onclick="document.getElementById('paper1Image').click()">
+                    <input type="file" id="paper1Image" accept="image/*" onchange="previewImage(this, 'preview1')">
+                    <p>📁 클릭하여 이미지 업로드</p>
+                    <img id="preview1" class="image-preview" style="display:none;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Paper 2 -->
+        <div class="paper-section">
+            <span class="paper-number">논문 2</span>
+            
+            <div class="form-group">
+                <label>배지 선택</label>
+                <div class="badge-selector">
+                    <!-- 배지는 config.json에서 자동으로 로드됩니다 -->
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>논문 제목</label>
+                <input type="text" id="paper2Title" value="Ultrasound as a tool in prehospital settings: a scoping review">
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>저자</label>
+                    <input type="text" id="paper2Authors" value="Jose Luis Piñeros-Alvarez, Jose Daniel Yusty Prada, Esteban Portuguez">
+                </div>
+                <div class="form-group">
+                    <label>저널 정보</label>
+                    <input type="text" id="paper2Journal" value="Clin Exp Emerg Med 2025;12(4):320-330">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Abstract 요약</label>
+                <textarea id="paper2Abstract">병원 전 단계에서 초음파 활용에 대한 포괄적 문헌 고찰입니다. 외상, 심정지, 호흡곤란 등 응급 상황에서 휴대용 초음파의 진단적 가치와 임상적 유용성을 분석하였으며, 병원 전 의료진의 초음파 교육 프로그램과 프로토콜 개발의 필요성을 강조합니다.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>PEARL (핵심 포인트)</label>
+                <input type="text" id="paper2Pearl" value="병원 전 단계에서의 초음파 검사는 신속한 진단과 치료 방향 결정에 중요한 역할을 합니다.">
+            </div>
+
+            <div class="form-group">
+                <label>DOI 링크</label>
+                <input type="url" id="paper2DOI" value="https://doi.org/10.15441/ceem.24.374">
+            </div>
+
+            <div class="form-group">
+                <label>그래프/차트 이미지</label>
+                <div class="image-upload" onclick="document.getElementById('paper2Image').click()">
+                    <input type="file" id="paper2Image" accept="image/*" onchange="previewImage(this, 'preview2')">
+                    <p>📁 클릭하여 이미지 업로드</p>
+                    <img id="preview2" class="image-preview" style="display:none;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Paper 3 -->
+        <div class="paper-section">
+            <span class="paper-number">논문 3</span>
+            
+            <div class="form-group">
+                <label>배지 선택</label>
+                <div class="badge-selector">
+                    <!-- 배지는 config.json에서 자동으로 로드됩니다 -->
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>논문 제목</label>
+                <input type="text" id="paper3Title" value="Ethical considerations of artificial intelligence in emergency medicine for triage and resource allocation: a scoping review">
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>저자</label>
+                    <input type="text" id="paper3Authors" value="Hyunjae Cha, Junhewk Kim">
+                </div>
+                <div class="form-group">
+                    <label>저널 정보</label>
+                    <input type="text" id="paper3Journal" value="Clin Exp Emerg Med 2025;12(4):306-319">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Abstract 요약</label>
+                <textarea id="paper3Abstract">응급의료 환경에서 인공지능(AI) 기반 트리아지 및 자원 배분 시스템의 윤리적 고려사항을 체계적으로 검토한 스코핑 리뷰입니다. AI 시스템의 투명성, 공정성, 책임성, 환자 자율성 보호 등 핵심 윤리적 원칙을 분석하고, 응급 상황에서 AI 활용 시 발생 가능한 윤리적 딜레마와 해결 방안을 제시합니다.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>PEARL (핵심 포인트)</label>
+                <input type="text" id="paper3Pearl" value="응급의료에서 AI 시스템 도입 시 알고리즘의 투명성과 공정성을 보장하고, 의료진의 최종 의사결정 권한을 유지하는 것이 중요합니다.">
+            </div>
+
+            <div class="form-group">
+                <label>DOI 링크</label>
+                <input type="url" id="paper3DOI" value="https://doi.org/10.15441/ceem.25.199">
+            </div>
+
+            <div class="form-group">
+                <label>그래프/차트 이미지</label>
+                <div class="image-upload" onclick="document.getElementById('paper3Image').click()">
+                    <input type="file" id="paper3Image" accept="image/*" onchange="previewImage(this, 'preview3')">
+                    <p>📁 클릭하여 이미지 업로드</p>
+                    <img id="preview3" class="image-preview" style="display:none;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="previewWeb()">🌐 웹 버전 미리보기</button>
+            <button class="btn btn-secondary" onclick="previewPDF()">📄 PDF 버전 미리보기</button>
+            <button class="btn btn-export" onclick="exportHTML()">💾 HTML 다운로드</button>
+        </div>
+    </div>
+
+    <script>
+        // 🔥 config.json에서 배지 목록 불러오기
+        let availableBadges = [];
+
+        async function loadBadges() {
+            try {
+                const response = await fetch('config.json');
+                const config = await response.json();
+                availableBadges = config.badges;
+                
+                // 모든 배지 선택기에 배지 목록 렌더링
+                document.querySelectorAll('.badge-selector').forEach(selector => {
+                    renderBadges(selector);
+                });
+                
+                console.log('✅ 배지 목록 로드 완료:', availableBadges);
+            } catch (error) {
+                console.error('❌ config.json 로드 실패:', error);
+                // 기본 배지 사용
+                availableBadges = [
+                    { id: 'editor', name: "Editor's Pick", color: '#FF6B6B' },
+                    { id: 'article', name: 'Review Article', color: '#4ECDC4' },
+                    { id: 'imaging', name: 'Imaging', color: '#6C63FF' },
+                    { id: 'ems', name: 'Emergency Medical Services', color: '#FF9500' },
+                    { id: 'digital', name: 'Digital Health & Informatics', color: '#8B5CF6' },
+                    { id: 'resuscitation', name: 'Resuscitation', color: '#FF6B9D' }
+                ];
+                document.querySelectorAll('.badge-selector').forEach(selector => {
+                    renderBadges(selector);
+                });
+            }
+        }
+
+        // 배지 새로고침 (config.json 다시 로드)
+        async function refreshBadges() {
+            console.log('🔄 배지 목록 새로고침 중...');
+            await loadBadges();
+            alert('✅ 배지 목록이 업데이트되었습니다!');
+        }
+
+        function renderBadges(container) {
+            container.innerHTML = '';
+            availableBadges.forEach(badge => {
+                const option = document.createElement('div');
+                option.className = 'badge-option';
+                option.dataset.badge = badge.id;
+                option.style.backgroundColor = badge.color;
+                option.textContent = badge.name;
+                
+                option.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                });
+                
+                container.appendChild(option);
+            });
+        }
+
+        // 이미지 미리보기
+        function previewImage(input, previewId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById(previewId);
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 페이지 로드 시 배지 불러오기
+        window.addEventListener('DOMContentLoaded', loadBadges);
+
+        // 웹 버전 미리보기
+        function previewWeb() {
+            alert('웹 버전으로 미리보기합니다.\n\n현재 index.html을 새 탭에서 열어주세요.');
+            window.open('index.html', '_blank');
+        }
+
+        // PDF 버전 미리보기
+        function previewPDF() {
+            alert('PDF 버전으로 미리보기합니다.\n\n현재 newsletter-pdf.html을 새 탭에서 열어주세요.');
+            window.open('newsletter-pdf.html', '_blank');
+        }
+
+        // 선택된 배지 수집
+        function getSelectedBadges(paperNumber) {
+            const selector = document.querySelectorAll('.paper-section')[paperNumber - 1].querySelector('.badge-selector');
+            const selectedBadges = selector.querySelectorAll('.badge-option.selected');
+            return Array.from(selectedBadges).map(badge => {
+                const badgeId = badge.dataset.badge;
+                const badgeInfo = availableBadges.find(b => b.id === badgeId);
+                return {
+                    id: badgeId,
+                    name: badgeInfo ? badgeInfo.name : badge.textContent,
+                    color: badgeInfo ? badgeInfo.color : badge.style.backgroundColor
+                };
+            });
+        }
+
+        // HTML 다운로드 (로컬 스토리지에 저장)
+        function exportHTML() {
+            const data = {
+                volume: document.getElementById('volume').value,
+                issueDate: document.getElementById('issueDate').value,
+                editorsNote: document.getElementById('editorsNote').value,
+                paper1: {
+                    title: document.getElementById('paper1Title').value,
+                    authors: document.getElementById('paper1Authors').value,
+                    journal: document.getElementById('paper1Journal').value,
+                    abstract: document.getElementById('paper1Abstract').value,
+                    pearl: document.getElementById('paper1Pearl').value,
+                    doi: document.getElementById('paper1DOI').value,
+                    badges: getSelectedBadges(1)
+                },
+                paper2: {
+                    title: document.getElementById('paper2Title').value,
+                    authors: document.getElementById('paper2Authors').value,
+                    journal: document.getElementById('paper2Journal').value,
+                    abstract: document.getElementById('paper2Abstract').value,
+                    pearl: document.getElementById('paper2Pearl').value,
+                    doi: document.getElementById('paper2DOI').value,
+                    badges: getSelectedBadges(2)
+                },
+                paper3: {
+                    title: document.getElementById('paper3Title').value,
+                    authors: document.getElementById('paper3Authors').value,
+                    journal: document.getElementById('paper3Journal').value,
+                    abstract: document.getElementById('paper3Abstract').value,
+                    pearl: document.getElementById('paper3Pearl').value,
+                    doi: document.getElementById('paper3DOI').value,
+                    badges: getSelectedBadges(3)
+                }
+            };
+
+            // 로컬 스토리지에 저장
+            localStorage.setItem('ceemNewsletterData', JSON.stringify(data));
+            
+            // HTML 생성
+            generateWebzineHTML(data);
+            
+            alert('✅ 웹진 데이터가 생성되었습니다!\n\n다음 단계:\n1. 아래에 생성된 HTML 코드를 복사하세요\n2. index.html 파일을 열어 해당 부분에 붙여넣으세요\n3. 또는 JSON 파일이 다운로드되었습니다');
+            
+            // JSON 파일 다운로드
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `ceem-newsletter-${Date.now()}.json`);
+            downloadAnchor.click();
+        }
+
+        // 웹진 HTML 생성
+        function generateWebzineHTML(data) {
+            let html = `
+<!-- 📋 생성된 HTML 코드를 index.html에 붙여넣으세요 -->
+
+<!-- 발행 정보 -->
+<span class="issue-number">Vol. ${data.volume.split('|')[0].trim()} | Issue ${data.volume.split('|')[1] || '4'}</span>
+<span class="issue-date">${data.issueDate}</span>
+
+<!-- Editor's Note -->
+<div class="editors-note">
+    <p>${data.editorsNote}</p>
+</div>
+
+<!-- 논문 1 -->
+<article class="paper-card">
+    <div class="paper-header">
+        <div class="badges">
+${data.paper1.badges.map(badge => `            <span class="badge badge-${badge.id}">${badge.name}</span>`).join('\n')}
+        </div>
+        <h3 class="paper-title">${data.paper1.title}</h3>
+        <p class="paper-authors">${data.paper1.authors}</p>
+        <p class="paper-journal">${data.paper1.journal}</p>
+    </div>
+    <div class="paper-content">
+        <div class="paper-text">
+            <div class="abstract">
+                <h4>Abstract</h4>
+                <p>${data.paper1.abstract}</p>
+            </div>
+            <div class="pearl-box">
+                <h4>🔑 PEARL</h4>
+                <p>${data.paper1.pearl}</p>
+            </div>
+        </div>
+    </div>
+    <div class="paper-footer">
+        <a href="${data.paper1.doi}" class="btn btn-primary" target="_blank">Read Full Text</a>
+    </div>
+</article>
+
+<!-- 논문 2 -->
+<article class="paper-card">
+    <div class="paper-header">
+        <div class="badges">
+${data.paper2.badges.map(badge => `            <span class="badge badge-${badge.id}">${badge.name}</span>`).join('\n')}
+        </div>
+        <h3 class="paper-title">${data.paper2.title}</h3>
+        <p class="paper-authors">${data.paper2.authors}</p>
+        <p class="paper-journal">${data.paper2.journal}</p>
+    </div>
+    <div class="paper-content">
+        <div class="paper-text">
+            <div class="abstract">
+                <h4>Abstract</h4>
+                <p>${data.paper2.abstract}</p>
+            </div>
+            <div class="pearl-box">
+                <h4>🔑 PEARL</h4>
+                <p>${data.paper2.pearl}</p>
+            </div>
+        </div>
+    </div>
+    <div class="paper-footer">
+        <a href="${data.paper2.doi}" class="btn btn-primary" target="_blank">Read Full Text</a>
+    </div>
+</article>
+
+<!-- 논문 3 -->
+<article class="paper-card">
+    <div class="paper-header">
+        <div class="badges">
+${data.paper3.badges.map(badge => `            <span class="badge badge-${badge.id}">${badge.name}</span>`).join('\n')}
+        </div>
+        <h3 class="paper-title">${data.paper3.title}</h3>
+        <p class="paper-authors">${data.paper3.authors}</p>
+        <p class="paper-journal">${data.paper3.journal}</p>
+    </div>
+    <div class="paper-content">
+        <div class="paper-text">
+            <div class="abstract">
+                <h4>Abstract</h4>
+                <p>${data.paper3.abstract}</p>
+            </div>
+            <div class="pearl-box">
+                <h4>🔑 PEARL</h4>
+                <p>${data.paper3.pearl}</p>
+            </div>
+        </div>
+    </div>
+    <div class="paper-footer">
+        <a href="${data.paper3.doi}" class="btn btn-primary" target="_blank">Read Full Text</a>
+    </div>
+</article>
+`;
+
+            // 결과를 콘솔에 출력
+            console.log('생성된 HTML:', html);
+            
+            // 결과를 화면에 표시 (선택사항)
+            if (confirm('생성된 HTML 코드를 새 창에서 보시겠습니까?')) {
+                const newWindow = window.open('', '_blank');
+                newWindow.document.write('<pre style="white-space: pre-wrap; word-wrap: break-word; font-family: monospace; padding: 20px;">' + 
+                    html.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</pre>');
+            }
+        }
+
+        // 페이지 로드 시 저장된 데이터 불러오기
+        window.addEventListener('load', function() {
+            const savedData = localStorage.getItem('ceemNewsletterData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                // 필요시 폼에 데이터 복원
+            }
+        });
+    </script>
+</body>
+</html>

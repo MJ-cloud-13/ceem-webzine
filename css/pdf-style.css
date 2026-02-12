@@ -1,0 +1,522 @@
+/* ===========================
+   CEEM Newsletter - PDF Style
+   A4 Portrait Format (210mm x 297mm)
+   =========================== */
+
+/* CSS Variables */
+:root {
+    /* Primary Colors */
+    --primary-blue: #1A2A6C;
+    --secondary-blue: #2C5F8D;
+    --accent-blue: #4A90E2;
+    --light-blue: #E8F1F8;
+    
+    /* Text Colors */
+    --text-primary: #1A1A1A;
+    --text-secondary: #5A5A5A;
+    --text-light: #8A8A8A;
+    
+    /* Background Colors */
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8F9FA;
+    
+    /* Border Colors */
+    --border-color: #D0D0D0;
+    
+    /* Badge Colors */
+    --editor-pick: #FF6B6B;
+    --review: #4ECDC4;
+    --editorial: #95E1D3;
+    --imaging: #6C63FF;
+    --ems: #FF9500;
+    --digital: #8B5CF6;
+    --resuscitation: #FF6B9D;
+    
+    /* Typography */
+    --font-sans: 'Noto Sans KR', sans-serif;
+    --font-serif: 'Merriweather', serif;
+}
+
+/* ===========================
+   Reset & Base Styles
+   =========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background: #E5E5E5;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===========================
+   PDF Page Container
+   =========================== */
+
+.pdf-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20mm auto;
+    background: white;
+    padding: 12mm 14mm 10mm 14mm;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+/* ===========================
+   Header
+   =========================== */
+
+.pdf-header {
+    margin-bottom: 8mm;
+    padding-bottom: 5mm;
+    border-bottom: 2.5px solid var(--primary-blue);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area {
+    flex: 0 0 auto;
+}
+
+.pdf-logo {
+    height: 90px;
+    width: auto;
+}
+
+.issue-area {
+    text-align: right;
+}
+
+.newsletter-title {
+    font-family: var(--font-serif);
+    font-size: 20pt;
+    color: var(--primary-blue);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+}
+
+.issue-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.volume {
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--secondary-blue);
+}
+
+.date {
+    font-size: 8.5pt;
+    color: var(--text-secondary);
+}
+
+/* ===========================
+   Editor's Note
+   =========================== */
+
+.pdf-editor-note {
+    background: var(--light-blue);
+    padding: 7mm;
+    border-radius: 3mm;
+    margin-bottom: 6mm;
+    border-left: 3px solid var(--accent-blue);
+}
+
+.note-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.note-header svg {
+    color: var(--accent-blue);
+    width: 18px;
+    height: 18px;
+}
+
+.note-header h2 {
+    font-size: 13pt;
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+.pdf-editor-note p {
+    font-size: 10pt;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+/* ===========================
+   Papers Section
+   =========================== */
+
+.pdf-papers {
+    margin-bottom: 6mm;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 14pt;
+    color: var(--primary-blue);
+    margin-bottom: 4mm;
+    padding-bottom: 2mm;
+    border-bottom: 2px solid var(--accent-blue);
+}
+
+.papers-grid {
+    display: grid;
+    gap: 2.5mm;
+}
+
+/* ===========================
+   Paper Card
+   =========================== */
+
+.pdf-paper {
+    background: white;
+    border: 1.5px solid var(--border-color);
+    border-radius: 2mm;
+    padding: 2.5mm;
+    position: relative;
+    page-break-inside: avoid;
+}
+
+.paper-number {
+    position: absolute;
+    top: -6px;
+    left: 8px;
+    background: var(--primary-blue);
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 10pt;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.paper-badges {
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+    margin-bottom: 2mm;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-size: 6.5pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+}
+
+.badge-editor {
+    background: var(--editor-pick);
+    color: white;
+}
+
+.badge-review, .badge-editorial {
+    background: var(--review);
+    color: white;
+}
+
+.badge-imaging {
+    background: var(--imaging);
+    color: white;
+}
+
+.badge-ems {
+    background: var(--ems);
+    color: white;
+}
+
+.badge-digital {
+    background: var(--digital);
+    color: white;
+}
+
+.badge-resuscitation {
+    background: var(--resuscitation);
+    color: white;
+}
+
+.paper-title {
+    font-family: var(--font-serif);
+    font-size: 10pt;
+    color: var(--primary-blue);
+    line-height: 1.3;
+    margin-bottom: 1.5mm;
+    font-weight: 600;
+}
+
+.paper-author {
+    font-size: 7.5pt;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-bottom: 1mm;
+}
+
+.paper-journal {
+    font-size: 7pt;
+    color: var(--secondary-blue);
+    font-weight: 500;
+    margin-bottom: 2mm;
+}
+
+/* ===========================
+   Paper Content Grid
+   =========================== */
+
+.paper-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 32mm;
+    gap: 2mm;
+    margin-bottom: 1.5mm;
+}
+
+.paper-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2mm;
+}
+
+.abstract-box {
+    background: var(--bg-secondary);
+    padding: 1.8mm;
+    border-radius: 1.5mm;
+}
+
+.abstract-box h4 {
+    font-size: 7.5pt;
+    color: var(--secondary-blue);
+    margin-bottom: 1mm;
+    font-weight: 600;
+}
+
+.abstract-box p {
+    font-size: 7pt;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+.pearl-mini {
+    background: var(--light-blue);
+    border-left: 2px solid var(--accent-blue);
+    padding: 1.5mm;
+    border-radius: 1.5mm;
+    font-size: 7pt;
+    line-height: 1.35;
+}
+
+.pearl-mini strong {
+    color: var(--accent-blue);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 6.5pt;
+    letter-spacing: 0.4px;
+}
+
+/* ===========================
+   Visual Box
+   =========================== */
+
+.paper-visual-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border: 1.5px dashed var(--border-color);
+    border-radius: 1.5mm;
+    padding: 1.5mm;
+}
+
+.visual-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 1.5mm;
+    margin-bottom: 0.8mm;
+}
+
+.visual-placeholder svg {
+    width: 24px;
+    height: 24px;
+    color: var(--text-light);
+    opacity: 0.5;
+}
+
+.visual-label {
+    font-size: 6.5pt;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-align: center;
+}
+
+/* ===========================
+   Paper Link
+   =========================== */
+
+.paper-link {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1.3mm 2mm;
+    background: var(--bg-secondary);
+    border-radius: 1.5mm;
+}
+
+.doi-label {
+    font-size: 6.5pt;
+    font-weight: 700;
+    color: var(--secondary-blue);
+    text-transform: uppercase;
+}
+
+.doi-link {
+    font-size: 6.5pt;
+    color: var(--text-secondary);
+    font-family: monospace;
+    text-decoration: none;
+}
+
+/* ===========================
+   Footer
+   =========================== */
+
+.pdf-footer {
+    margin-top: auto;
+    padding-top: 4mm;
+}
+
+.footer-divider {
+    height: 2px;
+    background: linear-gradient(to right, var(--primary-blue), var(--accent-blue));
+    margin-bottom: 3mm;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+}
+
+.footer-left, .footer-right {
+    font-size: 7pt;
+}
+
+.footer-org {
+    color: var(--primary-blue);
+    font-weight: 700;
+    margin-bottom: 1.5mm;
+    font-size: 7.5pt;
+}
+
+.footer-text {
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin-bottom: 0.5mm;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+.footer-contact {
+    color: var(--text-secondary);
+    margin-bottom: 1.5mm;
+    line-height: 1.5;
+}
+
+.footer-copy {
+    color: var(--text-light);
+    margin-top: 2mm;
+    font-size: 6.5pt;
+}
+
+/* ===========================
+   Print Styles
+   =========================== */
+
+@media print {
+    body {
+        background: white;
+    }
+    
+    .pdf-page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 12mm 14mm 10mm 14mm;
+        box-shadow: none;
+        page-break-after: always;
+    }
+    
+    .pdf-paper {
+        page-break-inside: avoid;
+    }
+    
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+}
+
+/* ===========================
+   Responsive (Screen Preview)
+   =========================== */
+
+@media screen and (max-width: 768px) {
+    .pdf-page {
+        width: 100%;
+        margin: 10px;
+        padding: 10mm;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .issue-area {
+        text-align: left;
+    }
+    
+    .paper-content-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 5mm;
+    }
+    
+    .footer-right {
+        text-align: left;
+    }
+}
